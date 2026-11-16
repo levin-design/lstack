@@ -18,3 +18,4 @@ arena cross-judge pool: inherit-parent
 swarm workers: inherit-parent
 architect runners: inherit-parent
 interrogate reviewers: inherit-parent
+test engineer: inherit-parent

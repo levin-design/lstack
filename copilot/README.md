@@ -40,6 +40,7 @@ agents/frontend-engineer.agent.md             数字员工：前端工程师
 agents/backend-engineer.agent.md              数字员工：后端工程师
 agents/engineer.agent.md                      数字员工：通用工程师
 agents/ci-engineer.agent.md                   数字员工：工程与运维工程师（CI/CD）
+agents/test-engineer.agent.md                 数字员工：测试工程师
 agents/reviewer.agent.md                      数字员工：审查员
 agents/verifier.agent.md                      数字员工：验证员
 agents/writer.agent.md                        数字员工：技术写作者

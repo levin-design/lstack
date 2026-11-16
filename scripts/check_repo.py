@@ -21,9 +21,26 @@ CLAUDE_SKILL_DIFFS = {
     "poteto-help/SKILL.md",
 }
 
+# Each model config file is the published copy of the block a setup skill writes.
+MODEL_CONFIGS = (
+    (
+        ROOT / "claude_code" / "docs" / "pstack-models.example.md",
+        ROOT / "claude_code" / "skills" / "setup-pstack" / "SKILL.md",
+    ),
+    (
+        ROOT / "copilot" / "skills" / "lstack" / "references" / "lstack-models.md",
+        ROOT / "copilot" / "skills" / "setup-lstack" / "SKILL.md",
+    ),
+)
+
+# Roles the adapter packages add beyond the upstream pstack role set.
+EXTRA_MODEL_ROLES = {"test engineer"}
+
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+FENCED_BLOCK_RE = re.compile(r"^```[^\n]*\n(.*?)^```[ \t]*$", re.DOTALL | re.MULTILINE)
+MODEL_ROLE_RE = re.compile(r"^([a-z][a-z0-9 ,-]*):\s*(\S.*)$")
 PLACEHOLDER_TARGETS = {"url"}
 
 errors: list[str] = []
@@ -197,10 +214,60 @@ def check_links() -> None:
                 error(f"{path.relative_to(ROOT)}: broken link {match.group(1)}")
 
 
+def model_roles(path: Path, text: str) -> set[str]:
+    roles: set[str] = set()
+    for number, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        match = MODEL_ROLE_RE.match(line)
+        if match is None:
+            error(f"{path.relative_to(ROOT)}: invalid model role line {number}: {line!r}")
+            continue
+        roles.add(match.group(1).strip())
+    return roles
+
+
+def fenced_blocks(text: str) -> list[str]:
+    return [match.group(1).strip() for match in FENCED_BLOCK_RE.finditer(text)]
+
+
+def check_model_configs() -> None:
+    role_sets: list[tuple[Path, set[str]]] = []
+    for reference, skill in MODEL_CONFIGS:
+        reference_text = reference.read_text(encoding="utf-8").strip()
+        matches = [
+            block for block in fenced_blocks(skill.read_text(encoding="utf-8"))
+            if block == reference_text
+        ]
+        if len(matches) != 1:
+            error(
+                f"{skill.relative_to(ROOT)}: expected exactly one fenced model config "
+                f"example equal to {reference.relative_to(ROOT)}, found {len(matches)}"
+            )
+        roles = model_roles(reference, reference_text)
+        missing = EXTRA_MODEL_ROLES - roles
+        if missing:
+            error(
+                f"{reference.relative_to(ROOT)}: missing adapter model role(s) "
+                f"{sorted(missing)}"
+            )
+        role_sets.append((reference, roles))
+
+    (first_path, first_roles), (second_path, second_roles) = role_sets
+    if first_roles != second_roles:
+        error(
+            "model role lines differ between adapters: "
+            f"only in {first_path.relative_to(ROOT)}={sorted(first_roles - second_roles)}, "
+            f"only in {second_path.relative_to(ROOT)}={sorted(second_roles - first_roles)}"
+        )
+
+
 def main() -> int:
     check_agents()
     check_skills()
     check_links()
+    check_model_configs()
     if errors:
         for message in errors:
             print(f"FAIL {message}")
@@ -209,6 +276,7 @@ def main() -> int:
     print("OK   agent frontmatter, rosters, and tech-lead dispatch lists")
     print("OK   skill directory sets and upstream copy drift")
     print("OK   relative Markdown links")
+    print("OK   model config copies and adapter role lines")
     print("RESULT: PASS")
     return 0
 

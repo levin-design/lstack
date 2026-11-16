@@ -125,6 +125,7 @@ Tool names match each file's `tools` frontmatter.
 | `backend-engineer` | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | APIs, services, data, persistence, server-side security |
 | `engineer` | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | Generalist for cross-layer or small changes; fallback |
 | `ci-engineer` | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | Engineering & operations: CI/CD pipelines, caching, release automation |
+| `test-engineer` | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | Test strategy, test assets, fixtures, coverage gates, defect reproduction |
 | `reviewer` | Read, Grep, Glob, TodoWrite | BLOCKING and NON-BLOCKING findings |
 | `verifier` | Read, Grep, Glob, Bash, TodoWrite | Runs build, tests, and acceptance steps |
 | `writer` | Read, Write, Edit, Grep, Glob, TodoWrite | README, design docs, PR descriptions |

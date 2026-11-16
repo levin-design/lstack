@@ -10,6 +10,7 @@
 | `backend-engineer.agent.md` | 后端工程师 | 读写 + 执行 | API、服务、数据与服务端安全 |
 | `engineer.agent.md` | 通用工程师 | 读写 + 执行 | 跨层或小型实现；无明确归属时兜底 |
 | `ci-engineer.agent.md` | 工程与运维工程师（CI/CD） | 读写 + 执行 | 流水线、缓存、产物与发布自动化 |
+| `test-engineer.agent.md` | 测试工程师 | 读写 + 执行 | 测试策略、测试资产、夹具、覆盖率门禁与缺陷复现 |
 | `reviewer.agent.md` | 审查员 | 只读 | 合并前找会出错的地方 |
 | `verifier.agent.md` | 验证员 | 只读 + 执行 | 独立运行构建/测试/验收 |
 | `writer.agent.md` | 技术写作者 | 读写文档 | README、设计文档、PR 描述 |

@@ -12,6 +12,7 @@ Tool names match each file's `tools` frontmatter.
 | `backend-engineer.md` | Backend engineer | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | APIs, services, data, persistence, server-side security |
 | `engineer.md` | Generalist engineer | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | Cross-layer or small changes; fallback when no specialist fits |
 | `ci-engineer.md` | Engineering & operations engineer (CI/CD) | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | Pipelines, workflow config, caching, and release automation |
+| `test-engineer.md` | Test engineer | Read, Write, Edit, Bash, Grep, Glob, TodoWrite | Test strategy, test assets, fixtures, coverage gates, defect reproduction |
 | `reviewer.md` | Reviewer | Read, Grep, Glob, TodoWrite | Find blocking problems before merge |
 | `verifier.md` | Verifier | Read, Grep, Glob, Bash, TodoWrite | Independently run builds, tests, and acceptance steps |
 | `writer.md` | Technical writer | Read, Write, Edit, Grep, Glob, TodoWrite | README, design docs, PR descriptions |
